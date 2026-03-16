@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Benjamin Garay — Portafolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #F5F3EF;
+      --surface: #ECEAE4;
+      --ink: #1A1814;
+      --ink-muted: #6B6760;
+      --accent: #2A5C45;
+      --accent-light: #D6E9E0;
+      --border: #D8D5CE;
+      --white: #FFFFFF;
+      --radius: 4px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 16px;
+      line-height: 1.6;
+      font-weight: 300;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.25rem 4rem;
+      background: rgba(245,243,239,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.15rem;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: 0.01em;
+    }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--ink-muted);
+      font-size: 0.875rem;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* ─── HERO ─── */
+    #hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding: 8rem 4rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      max-width: 1100px;
+      margin: 0 auto;
+      width: 100%;
+    }
+    .hero-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 1.25rem;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.1s forwards;
+    }
+    .hero-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2.8rem, 5vw, 4.5rem);
+      line-height: 1.1;
+      color: var(--ink);
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.25s forwards;
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--accent);
+    }
+    .hero-desc {
+      font-size: 1.05rem;
+      color: var(--ink-muted);
+      max-width: 440px;
+      line-height: 1.75;
+      margin-bottom: 2.5rem;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.4s forwards;
+    }
+    .hero-actions {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.55s forwards;
+    }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      padding: 0.85rem 2rem;
+      border-radius: var(--radius);
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .btn-primary:hover { background: #1e4433; transform: translateY(-2px); }
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      border: 1.5px solid var(--border);
+      color: var(--ink);
+      text-decoration: none;
+      padding: 0.85rem 2rem;
+      border-radius: var(--radius);
+      font-size: 0.875rem;
+      font-weight: 400;
+      transition: border-color 0.2s, color 0.2s, transform 0.2s;
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+    .hero-visual {
+      display: flex; justify-content: center; align-items: center;
+      opacity: 0;
+      animation: fadeIn 1s 0.6s forwards;
+    }
+    .code-card {
+      background: var(--ink);
+      color: #A8E6C3;
+      border-radius: 12px;
+      padding: 2rem 2.25rem;
+      font-family: 'Courier New', monospace;
+      font-size: 0.82rem;
+      line-height: 1.9;
+      box-shadow: 0 24px 60px rgba(26,24,20,0.15);
+      min-width: 320px;
+      position: relative;
+    }
+    .code-card::before {
+      content: '● ● ●';
+      display: block;
+      color: #555;
+      font-size: 0.7rem;
+      margin-bottom: 1.25rem;
+      letter-spacing: 0.3em;
+    }
+    .code-keyword { color: #79B8FF; }
+    .code-string { color: #F97583; }
+    .code-comment { color: #6A737D; }
+    .code-fn { color: #B392F0; }
+    .code-var { color: #FFAB70; }
+
+    /* ─── SECTION BASE ─── */
+    section { padding: 7rem 4rem; }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+    .section-tag {
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 0.75rem;
+    }
+    .section-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2rem, 3.5vw, 2.75rem);
+      line-height: 1.2;
+      color: var(--ink);
+      margin-bottom: 3.5rem;
+    }
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 0 4rem;
+    }
+
+    /* ─── SOBRE MÍ ─── */
+    #sobre {
+      background: var(--white);
+    }
+    .sobre-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 5rem;
+      align-items: start;
+    }
+    .sobre-text p {
+      color: var(--ink-muted);
+      line-height: 1.85;
+      margin-bottom: 1.25rem;
+      font-size: 1.02rem;
+    }
+    .sobre-text p strong { color: var(--ink); font-weight: 500; }
+    .sobre-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+    .stat-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.5rem 1.25rem;
+    }
+    .stat-number {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2.2rem;
+      color: var(--accent);
+      line-height: 1;
+      margin-bottom: 0.4rem;
+    }
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 400;
+    }
+
+    /* ─── HABILIDADES ─── */
+    #habilidades { background: var(--bg); }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .skill-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2rem 1.75rem;
+      transition: box-shadow 0.25s, transform 0.25s, border-color 0.25s;
+    }
+    .skill-card:hover {
+      box-shadow: 0 8px 32px rgba(42,92,69,0.1);
+      transform: translateY(-4px);
+      border-color: var(--accent-light);
+    }
+    .skill-icon {
+      width: 44px; height: 44px;
+      background: var(--accent-light);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem;
+      margin-bottom: 1.25rem;
+    }
+    .skill-name {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: 0.6rem;
+    }
+    .skill-desc {
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      line-height: 1.6;
+    }
+    .skill-tags {
+      display: flex; flex-wrap: wrap; gap: 0.4rem;
+      margin-top: 1rem;
+    }
+    .tag {
+      font-size: 0.72rem;
+      background: var(--accent-light);
+      color: var(--accent);
+      padding: 0.3rem 0.7rem;
+      border-radius: 20px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+    }
+
+    /* ─── PROYECTOS ─── */
+    #proyectos { background: var(--white); }
+    .projects-list { display: flex; flex-direction: column; gap: 1.5rem; }
+    .project-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2rem 2.25rem;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 2rem;
+      align-items: start;
+      transition: box-shadow 0.25s, border-color 0.25s;
+    }
+    .project-card:hover {
+      box-shadow: 0 8px 32px rgba(42,92,69,0.08);
+      border-color: var(--accent-light);
+    }
+    .project-badge {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 0.75rem;
+    }
+    .project-badge::before {
+      content: '';
+      width: 6px; height: 6px;
+      background: var(--accent);
+      border-radius: 50%;
+    }
+    .project-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.45rem;
+      color: var(--ink);
+      margin-bottom: 0.75rem;
+      line-height: 1.2;
+    }
+    .project-desc {
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+      line-height: 1.7;
+      max-width: 580px;
+    }
+    .project-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.25rem; }
+    .project-link {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      font-size: 0.82rem;
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+      border: 1.5px solid var(--accent);
+      padding: 0.6rem 1.1rem;
+      border-radius: var(--radius);
+      white-space: nowrap;
+      transition: background 0.2s, color 0.2s;
+      align-self: flex-start;
+    }
+    .project-link:hover { background: var(--accent); color: #fff; }
+    .project-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 0.75rem; }
+
+    /* ─── CONTACTO ─── */
+    #contacto { background: var(--ink); }
+    #contacto .section-tag { color: var(--accent-light); }
+    #contacto .section-title { color: var(--white); }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 5rem;
+      align-items: start;
+    }
+    .contact-desc {
+      color: #A8A49E;
+      line-height: 1.8;
+      font-size: 1.02rem;
+      margin-bottom: 2.5rem;
+    }
+    .contact-links { display: flex; flex-direction: column; gap: 1rem; }
+    .contact-link {
+      display: flex; align-items: center; gap: 1rem;
+      text-decoration: none;
+      color: var(--white);
+      font-size: 0.95rem;
+      font-weight: 400;
+      padding: 1.1rem 1.5rem;
+      border: 1px solid #2E2C28;
+      border-radius: 8px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .contact-link:hover { border-color: var(--accent); background: rgba(42,92,69,0.15); }
+    .contact-link-icon {
+      width: 36px; height: 36px;
+      background: #2E2C28;
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .contact-link-text small {
+      display: block;
+      font-size: 0.72rem;
+      color: #6B6760;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.2rem;
+    }
+    .contact-email-form { display: flex; flex-direction: column; gap: 1rem; }
+    .contact-email-form input,
+    .contact-email-form textarea {
+      background: #2E2C28;
+      border: 1px solid #3A3835;
+      color: var(--white);
+      padding: 1rem 1.25rem;
+      border-radius: var(--radius);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 300;
+      outline: none;
+      transition: border-color 0.2s;
+      resize: none;
+    }
+    .contact-email-form input::placeholder,
+    .contact-email-form textarea::placeholder { color: #6B6760; }
+    .contact-email-form input:focus,
+    .contact-email-form textarea:focus { border-color: var(--accent); }
+    .contact-email-form textarea { min-height: 130px; }
+    .btn-send {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 1rem 2rem;
+      border-radius: var(--radius);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      letter-spacing: 0.03em;
+      transition: background 0.2s;
+    }
+    .btn-send:hover { background: #1e4433; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: #111009;
+      color: #4A4845;
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.8rem;
+      letter-spacing: 0.04em;
+    }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s, transform 0.6s;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      nav { padding: 1.1rem 1.5rem; }
+      section { padding: 5rem 1.5rem; }
+      .divider { margin: 0 1.5rem; }
+      #hero { padding: 7rem 1.5rem 3rem; }
+      .hero-grid, .sobre-grid, .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .hero-visual { display: none; }
+      .skills-grid { grid-template-columns: 1fr 1fr; }
+      .project-card { grid-template-columns: 1fr; }
+      .project-actions { align-items: flex-start; }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 580px) {
+      .skills-grid { grid-template-columns: 1fr; }
+      .sobre-stats { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">Benjamin Garay</a>
+  <ul class="nav-links">
+    <li><a href="#sobre">Sobre mí</a></li>
+    <li><a href="#habilidades">Habilidades</a></li>
+    <li><a href="#proyectos">Proyectos</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid">
+    <div>
+      <p class="hero-label">Ingeniero Civil & Desarrollador Python</p>
+      <h1 class="hero-title">
+        Soluciones que<br/>
+        unen el <em>código</em><br/>
+        y la ingeniería
+      </h1>
+      <p class="hero-desc">
+        Soy Benjamin Garay, estudiante de Ingeniería Civil apasionado por el desarrollo web con Python. Construyo herramientas funcionales, limpias y escalables con Flask y Django.
+      </p>
+      <div class="hero-actions">
+        <a href="#proyectos" class="btn-primary">Ver proyectos →</a>
+        <a href="#contacto" class="btn-outline">Contactar</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="code-card">
+        <span class="code-comment"># Benjamin Garay — Dev</span><br/>
+        <span class="code-keyword">from</span> flask <span class="code-keyword">import</span> Flask<br/><br/>
+        <span class="code-var">app</span> = Flask(<span class="code-string">__name__</span>)<br/><br/>
+        <span class="code-keyword">@</span><span class="code-fn">app.route</span>(<span class="code-string">"/"</span>)<br/>
+        <span class="code-keyword">def</span> <span class="code-fn">hello</span>():<br/>
+        &nbsp;&nbsp;<span class="code-keyword">return</span> <span class="code-string">"Bienvenido 🌿"</span><br/><br/>
+        <span class="code-keyword">if</span> __name__ == <span class="code-string">"__main__"</span>:<br/>
+        &nbsp;&nbsp;<span class="code-var">app</span>.<span class="code-fn">run</span>()
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- SOBRE MÍ -->
+<section id="sobre">
+  <div class="section-inner">
+    <p class="section-tag reveal">Quién soy</p>
+    <h2 class="section-title reveal">Sobre mí</h2>
+    <div class="sobre-grid">
+      <div class="sobre-text reveal">
+        <p>
+          Soy <strong>Benjamin Garay Ramos</strong>, estudiante de <strong>Ingeniería Civil</strong> con un fuerte interés en la programación y el desarrollo de soluciones tecnológicas aplicadas a la ingeniería y la industria.
+        </p>
+        <p>
+          Mi enfoque combina el rigor analítico de la ingeniería con la creatividad del desarrollo de software. Trabajo principalmente con <strong>Python</strong> y frameworks como <strong>Flask</strong> y <strong>Django</strong> para construir aplicaciones web robustas y bien estructuradas.
+        </p>
+        <p>
+          Creo que la tecnología y la ingeniería son disciplinas complementarias: un buen ingeniero hoy necesita saber programar, y un buen desarrollador gana mucho con pensamiento estructural. Eso es exactamente lo que intento ser.
+        </p>
+      </div>
+      <div class="sobre-stats reveal">
+        <div class="stat-item">
+          <div class="stat-number">Ing.</div>
+          <div class="stat-label">Civil en formación</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">Python</div>
+          <div class="stat-label">Lenguaje principal</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">Flask</div>
+          <div class="stat-label">Framework web</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">Django</div>
+          <div class="stat-label">Framework full-stack</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- HABILIDADES -->
+<section id="habilidades">
+  <div class="section-inner">
+    <p class="section-tag reveal">Lo que sé hacer</p>
+    <h2 class="section-title reveal">Habilidades técnicas</h2>
+    <div class="skills-grid">
+
+      <div class="skill-card reveal">
+        <div class="skill-icon">🐍</div>
+        <div class="skill-name">Python</div>
+        <div class="skill-desc">Lenguaje principal para desarrollo web, scripts de automatización y procesamiento de datos.</div>
+        <div class="skill-tags">
+          <span class="tag">OOP</span>
+          <span class="tag">Scripts</span>
+          <span class="tag">APIs</span>
+        </div>
+      </div>
+
+      <div class="skill-card reveal">
+        <div class="skill-icon">⚗️</div>
+        <div class="skill-name">Flask</div>
+        <div class="skill-desc">Microframework para crear aplicaciones web ligeras y APIs REST de forma rápida y eficiente.</div>
+        <div class="skill-tags">
+          <span class="tag">REST API</span>
+          <span class="tag">Jinja2</span>
+          <span class="tag">Blueprints</span>
+        </div>
+      </div>
+
+      <div class="skill-card reveal">
+        <div class="skill-icon">🎯</div>
+        <div class="skill-name">Django</div>
+        <div class="skill-desc">Framework full-stack con ORM, autenticación y panel de administración integrados.</div>
+        <div class="skill-tags">
+          <span class="tag">ORM</span>
+          <span class="tag">Auth</span>
+          <span class="tag">Admin</span>
+        </div>
+      </div>
+
+      <div class="skill-card reveal">
+        <div class="skill-icon">🗄️</div>
+        <div class="skill-name">Bases de datos</div>
+        <div class="skill-desc">Manejo de bases de datos relacionales integradas con aplicaciones Python.</div>
+        <div class="skill-tags">
+          <span class="tag">SQLite</span>
+          <span class="tag">PostgreSQL</span>
+          <span class="tag">SQL</span>
+        </div>
+      </div>
+
+      <div class="skill-card reveal">
+        <div class="skill-icon">🌐</div>
+        <div class="skill-name">Frontend básico</div>
+        <div class="skill-desc">Construcción de interfaces funcionales con HTML, CSS y JavaScript para proyectos web.</div>
+        <div class="skill-tags">
+          <span class="tag">HTML5</span>
+          <span class="tag">CSS3</span>
+          <span class="tag">JS</span>
+        </div>
+      </div>
+
+      <div class="skill-card reveal">
+        <div class="skill-icon">🔧</div>
+        <div class="skill-name">Herramientas Dev</div>
+        <div class="skill-desc">Control de versiones, despliegue en GitHub Pages y entornos de desarrollo Python.</div>
+        <div class="skill-tags">
+          <span class="tag">Git</span>
+          <span class="tag">GitHub</span>
+          <span class="tag">venv</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- PROYECTOS -->
+<section id="proyectos">
+  <div class="section-inner">
+    <p class="section-tag reveal">Trabajo reciente</p>
+    <h2 class="section-title reveal">Proyectos Python</h2>
+    <div class="projects-list">
+
+      <div class="project-card reveal">
+        <div>
+          <div class="project-badge">Flask · Web App</div>
+          <div class="project-title">API REST con Flask</div>
+          <p class="project-desc">
+            Aplicación web backend construida con Flask que expone endpoints RESTful para gestión de recursos. Incluye autenticación básica, manejo de errores y estructura modular con Blueprints.
+          </p>
+          <div class="project-tags">
+            <span class="tag">Python</span>
+            <span class="tag">Flask</span>
+            <span class="tag">REST API</span>
+            <span class="tag">JSON</span>
+          </div>
+        </div>
+        <div class="project-actions">
+          <a href="https://github.com/davidgarayr-sketch" target="_blank" class="project-link">Ver en GitHub →</a>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div>
+          <div class="project-badge">Django · Full-stack</div>
+          <div class="project-title">Aplicación Django con Panel Admin</div>
+          <p class="project-desc">
+            Proyecto full-stack desarrollado con Django, que incluye modelos de base de datos, vistas basadas en clases, sistema de autenticación de usuarios y panel de administración personalizado.
+          </p>
+          <div class="project-tags">
+            <span class="tag">Python</span>
+            <span class="tag">Django</span>
+            <span class="tag">SQLite</span>
+            <span class="tag">ORM</span>
+          </div>
+        </div>
+        <div class="project-actions">
+          <a href="https://github.com/davidgarayr-sketch" target="_blank" class="project-link">Ver en GitHub →</a>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div>
+          <div class="project-badge">Python · Ingeniería</div>
+          <div class="project-title">Herramienta de Cálculo Estructural</div>
+          <p class="project-desc">
+            Script Python para automatizar cálculos frecuentes en Ingeniería Civil: análisis de cargas, verificaciones de resistencia y generación de reportes en formato estructurado.
+          </p>
+          <div class="project-tags">
+            <span class="tag">Python</span>
+            <span class="tag">NumPy</span>
+            <span class="tag">Ingeniería Civil</span>
+          </div>
+        </div>
+        <div class="project-actions">
+          <a href="https://github.com/davidgarayr-sketch" target="_blank" class="project-link">Ver en GitHub →</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- CONTACTO -->
+<section id="contacto">
+  <div class="section-inner">
+    <p class="section-tag reveal">Hablemos</p>
+    <h2 class="section-title reveal">Contacto</h2>
+    <div class="contact-grid">
+      <div>
+        <p class="contact-desc reveal">
+          ¿Tienes un proyecto en mente o quieres colaborar? Estoy disponible para oportunidades freelance, proyectos académicos y propuestas de trabajo. No dudes en escribirme.
+        </p>
+        <div class="contact-links reveal">
+          <a href="https://github.com/davidgarayr-sketch" target="_blank" class="contact-link">
+            <div class="contact-link-icon">⌥</div>
+            <div class="contact-link-text">
+              <small>GitHub</small>
+              davidgarayr-sketch
+            </div>
+          </a>
+          <a href="https://www.linkedin.com/in/david-benjamin-garay-ramos-b22a31275" target="_blank" class="contact-link">
+            <div class="contact-link-icon">in</div>
+            <div class="contact-link-text">
+              <small>LinkedIn</small>
+              David Benjamin Garay Ramos
+            </div>
+          </a>
+        </div>
+      </div>
+      <div class="contact-email-form reveal">
+        <input type="text" placeholder="Tu nombre" />
+        <input type="email" placeholder="Tu correo electrónico" />
+        <textarea placeholder="Cuéntame sobre tu proyecto..."></textarea>
+        <button class="btn-send">Enviar mensaje →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  © 2025 Benjamin Garay Ramos — Ingeniería Civil & Python Developer
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  reveals.forEach(el => observer.observe(el));
+
+  // Stagger skill cards
+  document.querySelectorAll('.skill-card').forEach((card, i) => {
+    card.style.transitionDelay = `${i * 0.07}s`;
+  });
+</script>
+
+</body>
+</html>
